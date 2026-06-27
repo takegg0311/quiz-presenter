@@ -7,7 +7,8 @@
 ```
 quiz-presenter/
 ├── data/
-│   ├── quiz.csv        # クイズ原データ（git管理対象、運用者が編集する）
+│   ├── quiz_sample.csv # CSVフォーマットのサンプル（git管理対象）
+│   ├── quiz.csv        # クイズ原データ（git管理対象外、運用者が配置・編集する）
 │   └── quizData.js     # quiz.csvから生成されるJSデータ（git管理対象外）
 ├── scripts/
 │   └── build-quiz-data.js  # quiz.csv → quizData.js の変換スクリプト
@@ -21,7 +22,7 @@ quiz-presenter/
 
 ## セットアップ・起動方法
 
-1. `data/quiz.csv` を編集してクイズ内容を用意する（後述のCSVフォーマット参照）
+1. `data/quiz_sample.csv` を参考に `data/quiz.csv` を作成し、クイズ内容を用意する（後述のCSVフォーマット参照。`quiz.csv` はgit管理対象外）
 2. CSVをJSデータに変換する
    ```
    node scripts/build-quiz-data.js
@@ -34,7 +35,7 @@ quiz-presenter/
 
 クイズ内容を更新した場合は、`quiz.csv` 編集後に必ず変換スクリプトを再実行すること。
 
-## CSVフォーマット（data/quiz.csv）
+## CSVフォーマット（data/quiz.csv、サンプルはdata/quiz_sample.csv）
 
 | 列名 | 内容 |
 | --- | --- |

@@ -62,6 +62,7 @@ body {
 }
 
 .choice-item {
+  position: relative;
   display: flex;
   align-items: center;
   background-color: var(--choice-bg-color);
@@ -74,6 +75,28 @@ body {
 .choice-number {
   font-weight: bold;
   margin-right: 1rem;
+}
+
+.choice-count {
+  display: none;
+  position: absolute;
+  top: 50%;
+  right: 1.5rem;
+  transform: translateY(-50%);
+  align-items: center;
+  justify-content: center;
+  min-width: 3rem;
+  padding: 0.25rem 0.75rem;
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  border: 2px solid var(--choice-border-color);
+  border-radius: 0.375rem;
+  font-weight: bold;
+  font-size: clamp(1.2rem, 3vw, 2.25rem);
+}
+
+#choices-area.is-results-visible .choice-count {
+  display: flex;
 }
 
 .choice-item.is-correct {
@@ -104,6 +127,16 @@ body {
 
 #controls button:hover {
   background-color: var(--choice-bg-color);
+}
+
+#toggle-advance-mode-button.is-active {
+  background-color: var(--correct-color);
+  border-color: var(--correct-color);
+  color: #ffffff;
+}
+
+#toggle-advance-mode-button.is-active:hover {
+  background-color: var(--correct-color);
 }
 
 #explanation-modal {

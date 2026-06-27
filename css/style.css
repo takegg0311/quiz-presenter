@@ -1,0 +1,168 @@
+:root {
+  --bg-color: #ffffff;
+  --text-color: #000000;
+  --choice-bg-color: #f5f5f5;
+  --choice-border-color: #333333;
+  --correct-color: #2e7d32;
+  --correct-bg-color: #e8f5e9;
+  --overlay-bg-color: rgba(0, 0, 0, 0.15);
+  --modal-bg-color: #fff9e6;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  font-family: "Hiragino Sans", "Yu Gothic", "Segoe UI", sans-serif;
+}
+
+#app {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100vh;
+}
+
+#question-area {
+  flex: 1;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 2rem;
+  border-bottom: 2px solid var(--choice-border-color);
+}
+
+#question-text {
+  font-size: clamp(1.5rem, 4vw, 3rem);
+  font-weight: bold;
+  text-align: left;
+  white-space: pre-wrap;
+  width: 100%;
+}
+
+#choices-area {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+  padding: 2rem;
+}
+
+#choices-area.choices-3 {
+  grid-template-columns: 1fr;
+  grid-template-rows: 1fr 1fr 1fr;
+}
+
+.choice-item {
+  display: flex;
+  align-items: center;
+  background-color: var(--choice-bg-color);
+  border: 2px solid var(--choice-border-color);
+  border-radius: 0.5rem;
+  padding: 1rem 1.5rem;
+  font-size: clamp(1.5rem, 4vw, 3rem);
+}
+
+.choice-number {
+  font-weight: bold;
+  margin-right: 1rem;
+}
+
+.choice-item.is-correct {
+  background-color: var(--correct-bg-color);
+  border-color: var(--correct-color);
+  color: var(--correct-color);
+  font-weight: bold;
+}
+
+#controls {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  padding: 0.75rem;
+  background-color: var(--choice-bg-color);
+  border-top: 1px solid var(--choice-border-color);
+}
+
+#controls button {
+  font-size: 1rem;
+  padding: 0.5rem 1.25rem;
+  cursor: pointer;
+  border: 1px solid var(--choice-border-color);
+  border-radius: 0.25rem;
+  background-color: var(--bg-color);
+  color: var(--text-color);
+}
+
+#controls button:hover {
+  background-color: var(--choice-bg-color);
+}
+
+#explanation-modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background-color: var(--overlay-bg-color);
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+}
+
+#explanation-modal.is-visible {
+  display: flex;
+}
+
+.modal-content {
+  position: relative;
+  background-color: var(--modal-bg-color);
+  color: var(--text-color);
+  border: 2px solid var(--choice-border-color);
+  border-radius: 0.5rem;
+  padding: 2rem;
+  max-width: 70vw;
+  max-height: 80vh;
+  overflow-y: auto;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.25);
+}
+
+.modal-content h2 {
+  margin-top: 0;
+  padding-right: 5rem;
+}
+
+#explanation-answer {
+  font-size: clamp(1.5rem, 4vw, 3rem);
+  font-weight: bold;
+  color: var(--correct-color);
+  margin-bottom: 1rem;
+}
+
+#explanation-text {
+  font-size: clamp(1.5rem, 4vw, 3rem);
+  white-space: pre-wrap;
+}
+
+#close-explanation-button {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  font-size: 1rem;
+  padding: 0.5rem 1.25rem;
+  cursor: pointer;
+  border: 1px solid var(--choice-border-color);
+  border-radius: 0.25rem;
+  background-color: var(--bg-color);
+  color: var(--text-color);
+}
+
+#close-explanation-button:hover {
+  background-color: var(--choice-bg-color);
+}

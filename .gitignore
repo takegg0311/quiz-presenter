@@ -1,5 +1,6 @@
 data/quizData.js
 data/resultsData.js
+data/responsesData.js
 data/*.csv
 !data/quiz_sample.csv
 !data/results_sample.csv

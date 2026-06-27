@@ -5,6 +5,7 @@ const CSV_PATH = path.join(__dirname, '../data/quiz.csv');
 const OUTPUT_PATH = path.join(__dirname, '../data/quizData.js');
 const RESULTS_CSV_PATH = path.join(__dirname, '../data/results.csv');
 const RESULTS_OUTPUT_PATH = path.join(__dirname, '../data/resultsData.js');
+const RESPONSES_OUTPUT_PATH = path.join(__dirname, '../data/responsesData.js');
 
 function parseCsv(text) {
   const rows = [];
@@ -84,6 +85,7 @@ function buildQuizData() {
 
 function buildResultsData() {
   let resultsData = [];
+  let responsesData = [];
 
   if (fs.existsSync(RESULTS_CSV_PATH)) {
     const csvText = fs.readFileSync(RESULTS_CSV_PATH, 'utf-8');
@@ -103,12 +105,22 @@ function buildResultsData() {
       });
       return counts;
     });
+
+    responsesData = rows.map((row) => ({
+      name: row[0].trim(),
+      answers: row.slice(1).map((cell) => Number(cell.trim()) || 0),
+    }));
   }
 
-  const output = `// このファイルは scripts/build-quiz-data.js によって自動生成されます。\n// 直接編集せず、data/results.csv を編集してから再生成してください。\nconst RESULTS_DATA = ${JSON.stringify(resultsData, null, 2)};\n`;
+  const resultsOutput = `// このファイルは scripts/build-quiz-data.js によって自動生成されます。\n// 直接編集せず、data/results.csv を編集してから再生成してください。\nconst RESULTS_DATA = ${JSON.stringify(resultsData, null, 2)};\n`;
 
-  fs.writeFileSync(RESULTS_OUTPUT_PATH, output, 'utf-8');
+  fs.writeFileSync(RESULTS_OUTPUT_PATH, resultsOutput, 'utf-8');
   console.log(`${resultsData.length} 件の集計データを ${RESULTS_OUTPUT_PATH} に書き出しました。`);
+
+  const responsesOutput = `// このファイルは scripts/build-quiz-data.js によって自動生成されます。\n// 直接編集せず、data/results.csv を編集してから再生成してください。\nconst RESPONSES_DATA = ${JSON.stringify(responsesData, null, 2)};\n`;
+
+  fs.writeFileSync(RESPONSES_OUTPUT_PATH, responsesOutput, 'utf-8');
+  console.log(`${responsesData.length} 名分の回答データを ${RESPONSES_OUTPUT_PATH} に書き出しました。`);
 }
 
 buildQuizData();

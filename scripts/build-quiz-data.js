@@ -89,10 +89,14 @@ function buildResultsData() {
     const csvText = fs.readFileSync(RESULTS_CSV_PATH, 'utf-8');
     const rows = parseCsv(csvText);
 
-    resultsData = rows.map((row) => {
+    // 1行が1回答者（1列目は回答者名、2列目以降が問題1,2,3...への回答）。
+    // 集計は問題ごとに必要なため、行（回答者）×列（問題）を転置して集計する。
+    const questionCount = rows.reduce((max, row) => Math.max(max, row.length - 1), 0);
+
+    resultsData = Array.from({ length: questionCount }, (_, questionIndex) => {
       const counts = { 1: 0, 2: 0, 3: 0, 4: 0 };
-      row.forEach((cell) => {
-        const choiceNumber = Number(cell.trim());
+      rows.forEach((row) => {
+        const choiceNumber = Number((row[questionIndex + 1] || '').trim());
         if (choiceNumber >= 1 && choiceNumber <= 4) {
           counts[choiceNumber] += 1;
         }

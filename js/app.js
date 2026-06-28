@@ -8,6 +8,7 @@
 
   const questionAreaEl = document.getElementById('question-area');
   const choicesAreaEl = document.getElementById('choices-area');
+  const questionNumberEl = document.getElementById('question-number');
   const questionTextEl = document.getElementById('question-text');
   const finalResultsAreaEl = document.getElementById('final-results-area');
   const finalResultsListEl = document.getElementById('final-results-list');
@@ -35,6 +36,7 @@
     const showCorrect = currentStageIndex >= stageIndexOf('correct');
     const showResults = currentStageIndex >= stageIndexOf('results');
 
+    questionNumberEl.textContent = `Q${currentIndex + 1}.`;
     questionTextEl.textContent = quiz.question;
 
     choicesAreaEl.innerHTML = '';

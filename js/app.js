@@ -29,9 +29,14 @@
     return STAGES.indexOf(value);
   }
 
+  function getRespondersByChoice(choiceNumber) {
+    return RESPONSES_DATA.filter((responder) => responder.answers[currentIndex] === choiceNumber).map(
+      (responder) => responder.name
+    );
+  }
+
   function renderQuestion() {
     const quiz = QUIZ_DATA[currentIndex];
-    const results = RESULTS_DATA[currentIndex];
     const currentStageIndex = stageIndexOf(stage);
     const showCorrect = currentStageIndex >= stageIndexOf('correct');
     const showResults = currentStageIndex >= stageIndexOf('results');
@@ -51,8 +56,11 @@
       if (showCorrect && choiceNumber === quiz.answer) {
         choiceEl.classList.add('is-correct');
       }
-      const count = results ? results[choiceNumber] || 0 : 0;
-      choiceEl.innerHTML = `<span class="choice-number">${choiceNumber}.</span><span class="choice-text">${choiceText}</span><span class="choice-count">${count}</span>`;
+      const responderNames = getRespondersByChoice(choiceNumber);
+      const nameTags = responderNames
+        .map((name) => `<span class="choice-responder">${name}</span>`)
+        .join('');
+      choiceEl.innerHTML = `<span class="choice-number">${choiceNumber}.</span><span class="choice-text">${choiceText}</span><span class="choice-responders">${nameTags}</span>`;
       choicesAreaEl.appendChild(choiceEl);
     });
   }

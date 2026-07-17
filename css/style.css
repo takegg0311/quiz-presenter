@@ -3,8 +3,8 @@
   --text-color: #000000;
   --choice-bg-color: #f5f5f5;
   --choice-border-color: #333333;
-  --correct-color: #2e7d32;
-  --correct-bg-color: #e8f5e9;
+  --correct-color: #c62828;
+  --correct-bg-color: #ffebee;
   --overlay-bg-color: rgba(0, 0, 0, 0.15);
   --modal-bg-color: #fff9e6;
 }
@@ -198,6 +198,17 @@ body {
   padding: 0.75rem;
   background-color: var(--choice-bg-color);
   border-top: 1px solid var(--choice-border-color);
+}
+
+#question-select {
+  font-size: 1rem;
+  padding: 0.5rem 0.75rem;
+  cursor: pointer;
+  border: 1px solid var(--choice-border-color);
+  border-radius: 0.25rem;
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  max-width: 16rem;
 }
 
 #controls button {

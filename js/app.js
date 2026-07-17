@@ -22,8 +22,22 @@
   const stageCorrectButton = document.getElementById('stage-correct-button');
   const stageExplanationButton = document.getElementById('stage-explanation-button');
   const closeExplanationButton = document.getElementById('close-explanation-button');
+  const questionSelectEl = document.getElementById('question-select');
   const toggleAdvanceModeButton = document.getElementById('toggle-advance-mode-button');
   const toggleFinalResultsButton = document.getElementById('toggle-final-results-button');
+
+  function initQuestionSelect() {
+    QUIZ_DATA.forEach((quiz, index) => {
+      const option = document.createElement('option');
+      option.value = index;
+      option.textContent = `Q${index + 1}. ${quiz.question.slice(0, 20)}${quiz.question.length > 20 ? '…' : ''}`;
+      questionSelectEl.appendChild(option);
+    });
+  }
+
+  function updateQuestionSelect() {
+    questionSelectEl.value = currentIndex;
+  }
 
   function stageIndexOf(value) {
     return STAGES.indexOf(value);
@@ -120,6 +134,7 @@
     updateModalVisibility();
     updateAdvanceModeButton();
     updateViewVisibility();
+    updateQuestionSelect();
   }
 
   function setStage(nextStage) {
@@ -200,6 +215,10 @@
     setStage('question');
   }
 
+  questionSelectEl.addEventListener('change', () => {
+    goToQuestion(Number(questionSelectEl.value), 'question');
+  });
+
   prevButton.addEventListener('click', goToPrev);
   nextButton.addEventListener('click', goToNext);
   stageQuestionButton.addEventListener('click', () => setStage('question'));
@@ -232,13 +251,13 @@
         event.preventDefault();
         setStage('results');
         break;
-      case 'a':
-      case 'A':
+      case 'q':
+      case 'Q':
         event.preventDefault();
         toggleAdvanceMode();
         break;
-      case 'f':
-      case 'F':
+      case 'p':
+      case 'P':
         event.preventDefault();
         toggleFinalView();
         break;
@@ -251,5 +270,6 @@
     }
   });
 
+  initQuestionSelect();
   render();
 })();
